@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "microgranny-bank-builder"
+version = "0.1.0"
+description = "Local-first performance sample library builder for Bastl microGranny"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+mg-bank = "mg_bank.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
