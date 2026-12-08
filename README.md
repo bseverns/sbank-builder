@@ -6,7 +6,7 @@ A local-first instrument preparation utility for the Bastl microGranny 2 family 
 
 ```sh
 brew install ffmpeg
-cd microgranny-bank-builder
+cd sbank-builder
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
@@ -22,7 +22,7 @@ Python 3.10+ and FFmpeg are required; audition uses ffplay if available. No runt
 
 ```sh
 mg-bank init --name 'Live textures 01'
-mg-bank reserve /Volumes/MICROGRANNY
+mg-bank reserve /Volumes/MG
 mg-bank add --bank D ~/Music/Samples/Drones
 mg-bank add --bank N ~/Music/Samples/Noise
 mg-bank add --bank I --bits 8 ~/Music/Samples/Impacts
@@ -44,8 +44,8 @@ mg-bank audition D0 --build builds/live-01
 
 ```sh
 # Preview, then explicitly apply if no conflicts.
-mg-bank export builds/live-01 /Volumes/MICROGRANNY
-mg-bank export builds/live-01 /Volumes/MICROGRANNY --apply
+mg-bank export builds/live-01 /Volumes/MG
+mg-bank export builds/live-01 /Volumes/MG --apply
 ```
 
 Only the WAV files are copied; identical exact-name files are skipped and case-insensitive name conflicts block the entire operation. No files are overwritten or deleted intentionally; on ordinary copy failure the utility removes only its newly created files. Unexpected interruptions/power loss may leave partial files; recheck before retrying. The utility does not check the destination filesystem or verify that it is actually a removable card; confirm the destination path yourself. Eject the card safely and test the samples on hardware before performance. The utility never writes preset TXT files or recording slots. It does not parse preset dependencies, so do not use it to replace a preexisting card wholesale. It supports additive expansion only.
